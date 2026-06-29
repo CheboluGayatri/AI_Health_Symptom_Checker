@@ -1,0 +1,263 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            AI Health
+        </div>
+
+        <button class="new-chat-btn"
+                onclick="window.location='/chat'">
+
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+
+        </button>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/chat">
+                    <i class="fa-solid fa-robot"></i>
+                    AI Assistant
+                </a>
+            </li>
+
+            <li>
+                <a href="/analytics">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="/history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/profile">
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <div class="top-bar">
+
+            <div class="online-badge">
+                ● Online
+            </div>
+
+            <div class="user-box">
+                Welcome, {{ name }}
+            </div>
+
+        </div>
+
+        <!-- Title -->
+
+        <h1 class="main-title">
+            AI Health
+            <span>Symptom Checker</span>
+        </h1>
+
+        <p class="subtitle">
+            Your AI-powered healthcare assistant
+        </p>
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-stethoscope fa-2x"></i>
+
+                <h3>Predictions</h3>
+
+                <h1>
+                    {{ total_predictions }}
+                </h1>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-file-medical fa-2x"></i>
+
+                <h3>Reports</h3>
+
+                <h1>
+                    {{ total_reports }}
+                </h1>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-virus fa-2x"></i>
+
+                <h3>Diseases</h3>
+
+                <h1>
+                    {{ total_diseases }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <!-- Suggestions -->
+
+        <h3 class="section-title">
+            Common Symptoms
+        </h3>
+
+        <div class="cards">
+
+            <div class="card-box">
+                🤒 Fever, Headache, Cough
+            </div>
+
+            <div class="card-box">
+                🤕 Migraine and Nausea
+            </div>
+
+            <div class="card-box">
+                🤧 Cold and Sneezing
+            </div>
+
+            <div class="card-box">
+                😴 Fatigue and Weakness
+            </div>
+
+            <div class="card-box">
+                🤢 Stomach Pain
+            </div>
+
+            <div class="card-box">
+                😷 Body Pain and Chills
+            </div>
+
+        </div>
+
+        <!-- Prediction -->
+
+        <h3 class="section-title">
+            Predict Disease
+        </h3>
+
+        <form action="/predict"
+              method="POST">
+
+            <div class="chat-box">
+
+                <input type="text"
+                       name="symptoms"
+                       placeholder="Enter symptoms separated by commas..."
+                       required>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Quick Actions -->
+
+        <h3 class="section-title">
+            Quick Access
+        </h3>
+
+        <div class="quick-actions">
+
+            <a href="/chat"
+               class="action-btn">
+
+                <i class="fa-solid fa-robot"></i>
+                AI Chat
+
+            </a>
+
+            <a href="/analytics"
+               class="action-btn">
+
+                <i class="fa-solid fa-chart-column"></i>
+                Analytics
+
+            </a>
+
+            <a href="/history"
+               class="action-btn">
+
+                <i class="fa-solid fa-clock"></i>
+                History
+
+            </a>
+
+            <a href="/profile"
+               class="action-btn">
+
+                <i class="fa-solid fa-user"></i>
+                Profile
+
+            </a>
+
+        </div>
+
+        <!-- AI Notice -->
+
+        <div class="ai-notice">
+
+            <h4>
+                🤖 AI Healthcare Notice
+            </h4>
+
+            <p>
+                Predictions generated by the AI model are only
+                for educational purposes and should not replace
+                professional medical advice.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

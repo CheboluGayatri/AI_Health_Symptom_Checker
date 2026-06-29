@@ -1,0 +1,164 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/chatbot.css') }}">
+
+<div class="chat-page">
+
+    <!-- Sidebar -->
+
+    <div class="chat-sidebar">
+
+        <div class="chat-logo">
+            🩺 AI Health
+        </div>
+
+        <button class="chat-new"
+                onclick="newChat()">
+
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+
+        </button>
+
+        <div class="chat-menu">
+
+            <a href="/dashboard">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="/analytics">
+                <i class="fa-solid fa-chart-column"></i>
+                Analytics
+            </a>
+
+            <a href="/history">
+                <i class="fa-solid fa-clock"></i>
+                History
+            </a>
+
+            <a href="/profile">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+            <a href="/logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Main Chat -->
+
+    <div class="chat-main">
+
+        <div class="chat-header">
+
+            <div>
+
+                <h3>
+                    AI Health Assistant
+                </h3>
+
+                <small>
+                    Online
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- Messages -->
+
+        <div class="chat-messages"
+             id="messages">
+
+            <div class="bot-row">
+
+                <div class="bot-avatar">
+                    🤖
+                </div>
+
+                <div class="assistant-message">
+
+                    Hello 👋
+
+                    <br><br>
+
+                    I am your AI Health Assistant.
+
+                    <br><br>
+
+                    Please describe your symptoms.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Input -->
+
+        <div class="chat-input-area">
+
+            <div class="chat-input-box">
+
+                <input
+                    type="text"
+                    id="message"
+                    placeholder="Message AI Health..."
+                    autocomplete="off">
+
+                <button
+                    class="chat-mic"
+                    onclick="startVoice()">
+
+                    <i class="fa-solid fa-microphone"></i>
+
+               </button>
+
+                <button
+                    class="chat-send"
+                    onclick="sendMessage()">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("message")
+.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
+
+<script src="{{ url_for('static',
+filename='js/chatbot.js') }}"></script>
+
+<script src="{{ url_for('static',
+filename='js/voice.js') }}"></script>
+
+{% endblock %}

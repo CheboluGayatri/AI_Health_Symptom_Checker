@@ -1,0 +1,232 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0 rounded-4 p-5 bg-dark text-light">
+
+        <div class="text-center mb-5">
+
+            <h1 class="text-success">
+                🩺 Health Prediction Report
+            </h1>
+
+            <p class="text-secondary">
+                AI Generated Healthcare Analysis
+            </p>
+
+        </div>
+
+        <!-- Main Information -->
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card bg-primary text-white p-4 text-center">
+
+                    <h4>Disease</h4>
+
+                    <h2>
+                        {{ disease }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-success text-white p-4 text-center">
+
+                    <h4>Confidence</h4>
+
+                    <h2>
+                        {{ confidence }}%
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-danger text-white p-4 text-center">
+
+                    <h4>Severity</h4>
+
+                    <h2>
+                        {{ severity }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Recommendations -->
+
+        <div class="row mt-4 g-4">
+
+            <div class="col-md-6">
+
+                <div class="card bg-secondary p-4">
+
+                    <h5>
+                        💊 Medicines
+                    </h5>
+
+                    <p>
+                        {{ medicines }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card bg-secondary p-4">
+
+                    <h5>
+                        🥗 Diet
+                    </h5>
+
+                    <p>
+                        {{ diet }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card bg-secondary p-4">
+
+                    <h5>
+                        🏃 Exercise
+                    </h5>
+
+                    <p>
+                        {{ exercise }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card bg-secondary p-4">
+
+                    <h5>
+                        👨‍⚕ Doctor
+                    </h5>
+
+                    <p>
+                        {{ doctor }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Warning -->
+
+        <div class="alert alert-danger mt-4">
+
+            <h5>
+                ⚠ Warning
+            </h5>
+
+            {{ warning }}
+
+        </div>
+
+        <!-- Analytics -->
+
+        <div class="mt-5">
+
+            <h2 class="text-center text-success mb-4">
+
+                📊 Patient Analytics
+
+            </h2>
+
+            <div class="row">
+
+                <div class="col-md-6 text-center">
+
+                    <h5>
+                        Disease Distribution
+                    </h5>
+
+                    <img
+                        src="{{ url_for('static',
+                        filename='charts/bar_chart.png') }}"
+                        class="img-fluid rounded shadow">
+
+                </div>
+
+                <div class="col-md-6 text-center">
+
+                    <h5>
+                        Patient Statistics
+                    </h5>
+
+                    <img
+                        src="{{ url_for('static',
+                        filename='charts/pie_chart.png') }}"
+                        class="img-fluid rounded shadow">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="text-center mt-5">
+
+            <a href="/download/{{ disease }}"
+               class="btn btn-success btn-lg me-3">
+
+                <i class="fa-solid fa-download"></i>
+
+                Download Report
+
+            </a>
+
+            <a href="/analytics"
+               class="btn btn-primary btn-lg me-3">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                Analytics
+
+            </a>
+
+            <a href="/dashboard"
+               class="btn btn-secondary btn-lg">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+                

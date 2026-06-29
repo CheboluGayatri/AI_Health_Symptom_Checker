@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            AI Health
+        </div>
+
+        <h2>Welcome Back</h2>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <input type="email"
+                       class="form-control"
+                       placeholder="Email"
+                       name="email"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password"
+                       class="form-control"
+                       placeholder="Password"
+                       name="password"
+                       id="password"
+                       required>
+            </div>
+
+            <button class="btn login-btn w-100">
+                Login
+            </button>
+
+        </form>
+
+        <p class="mt-4">
+            Don't have an account?
+            <a href="/register">Register</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

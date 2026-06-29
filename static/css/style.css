@@ -1,0 +1,51 @@
+body {
+    background: #0b0f19;
+    color: white;
+    font-family: Arial;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+.flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.form-control {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: white;
+}
+
+.form-control:focus {
+    background: rgba(255,255,255,0.12);
+    color: white;
+}
+
+.btn-success {
+    border-radius: 15px;
+} 
+body{
+    margin:0;
+    padding:0;
+    background:#071126;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.page-wrapper{
+    min-height:100vh;
+}
+
+.flash-container{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:9999;
+    width:350px;
+}

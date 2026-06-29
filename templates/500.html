@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="text-center">
+
+        <h1 style="font-size:120px;color:#ef4444;">
+            500
+        </h1>
+
+        <h2 class="text-white">
+            Internal Server Error
+        </h2>
+
+        <p class="text-secondary">
+            Something went wrong while processing your request.
+        </p>
+
+        <a href="/dashboard"
+           class="btn btn-success btn-lg mt-3">
+
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+.card-box {
+    transition: 0.3s;
+}
+
+.card-box:hover {
+    transform: translateY(-10px);
+}
+
+.login-btn:hover {
+    transform: scale(1.03);
+}
+
+.sidebar a:hover {
+    color: #22c55e;
+}
+
+.chat-box button:hover {
+    transform: scale(1.1);
+}
+
+.auth-card {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,274 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="analytics-container">
+
+    <h1 class="analytics-title">
+        📊 Health Analytics Dashboard
+    </h1>
+
+    <!-- Statistics Cards -->
+
+    <div class="stats-row">
+
+        <div class="stats-card blue">
+
+            <h3>Total Predictions</h3>
+
+            <h1>
+                {{ total_predictions }}
+            </h1>
+
+        </div>
+
+        <div class="stats-card green">
+
+            <h3>Total Diseases</h3>
+
+            <h1>
+                {{ total_diseases }}
+            </h1>
+
+        </div>
+
+        <div class="stats-card red">
+
+            <h3>Most Common Disease</h3>
+
+            <h2>
+                {{ common_disease }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="charts-row">
+
+        <div class="chart-card">
+
+            <h3>
+                📈 Disease Distribution
+            </h3>
+
+            <img
+                src="{{ url_for('static',
+                filename='charts/bar_chart.png') }}"
+                alt="Bar Chart">
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>
+                🥧 Patient Statistics
+            </h3>
+
+            <img
+                src="{{ url_for('static',
+                filename='charts/pie_chart.png') }}"
+                alt="Pie Chart">
+
+        </div>
+
+    </div>
+
+    <!-- Quick Information -->
+
+    <div class="info-box">
+
+        <h3>
+            📋 Analytics Summary
+        </h3>
+
+        <p>
+            Total predictions made:
+            <strong>{{ total_predictions }}</strong>
+        </p>
+
+        <p>
+            Unique diseases detected:
+            <strong>{{ total_diseases }}</strong>
+        </p>
+
+        <p>
+            Most frequently predicted disease:
+            <strong>{{ common_disease }}</strong>
+        </p>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <a href="/dashboard"
+           class="dashboard-btn">
+            🏠 Dashboard
+        </a>
+
+        <a href="/history"
+           class="history-btn">
+            📜 History
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+.analytics-container{
+    padding:40px;
+    min-height:100vh;
+    background:#071126;
+    color:white;
+}
+
+.analytics-title{
+    text-align:center;
+    font-size:50px;
+    color:#22c55e;
+    margin-bottom:50px;
+}
+
+/* Statistics */
+
+.stats-row{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:50px;
+}
+
+.stats-card{
+    width:320px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.stats-card:hover{
+    transform:translateY(-5px);
+}
+
+.blue{
+    background:#2563eb;
+}
+
+.green{
+    background:#16a34a;
+}
+
+.red{
+    background:#dc2626;
+}
+
+.stats-card h1{
+    font-size:60px;
+    margin-top:15px;
+}
+
+/* Charts */
+
+.charts-row{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.chart-card{
+    width:550px;
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+}
+
+.chart-card h3{
+    margin-bottom:20px;
+}
+
+.chart-card img{
+    width:100%;
+    height:350px;
+    object-fit:contain;
+    border-radius:15px;
+    background:white;
+    padding:10px;
+}
+
+/* Information */
+
+.info-box{
+    margin-top:40px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+}
+
+.info-box h3{
+    color:#22c55e;
+    margin-bottom:20px;
+}
+
+/* Buttons */
+
+.buttons{
+    text-align:center;
+    margin-top:40px;
+}
+
+.dashboard-btn,
+.history-btn{
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px;
+    border-radius:15px;
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+}
+
+.dashboard-btn{
+    background:#22c55e;
+}
+
+.history-btn{
+    background:#2563eb;
+}
+
+.dashboard-btn:hover,
+.history-btn:hover{
+    opacity:0.9;
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+    .analytics-title{
+        font-size:35px;
+    }
+
+    .chart-card{
+        width:100%;
+    }
+
+    .stats-card{
+        width:100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}

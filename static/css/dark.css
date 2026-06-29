@@ -1,0 +1,21 @@
+.dark-mode {
+    background: #050816;
+    color: white;
+}
+
+.dark-mode .sidebar {
+    background: #111827;
+}
+
+.dark-mode .card-box {
+    background: #1f2937;
+}
+
+.dark-mode .chat-container {
+    background: #111827;
+}
+
+.dark-mode input {
+    background: #1f2937;
+    color: white;
+}
